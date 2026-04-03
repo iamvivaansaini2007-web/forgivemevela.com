@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgive Me?</title>
+
+<style>
+    body {
+        background: #fff5fa;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .screen { display: none; }
+    .active { display: block; }
+
+    h1 {
+        color: #ff6aa2;
+        font-size: 36px;
+        margin-top: 90px;
+        padding: 0 20px;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        font-size: 20px;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+        margin: 20px;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    #yes1, #yes2 {
+        background-color: #ff9fcf;
+        color: white;
+    }
+
+    #no1, #no2 {
+        background-color: #ffd6e8;
+        color: #444;
+    }
+
+    /* FLOATING HEARTS & VELA */
+    .float {
+        position: fixed;
+        font-size: 22px;
+        opacity: 0.7;
+        animation: floatUp 6s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-900px); opacity: 0; }
+    }
+
+    /* FINAL PARAGRAPHS */
+    .para {
+        width: 80%;
+        margin: 20px auto;
+        font-size: 18px;
+        color: #ff6aa2;
+        line-height: 1.7;
+    }
+</style>
+
+</head>
+<body>
+
+<audio id="bgmusic" src="ytmp3free.cc_beabadoobee-the-perfect-pair-official-audio-youtubemp3free.org.mp3" autoplay loop></audio>
+<!-- PAGE 1 -->
+<div id="screen1" class="screen active">
+    <h1>Vela… please forgive me? 🥺💗</h1>
+    <button id="yes1" class="btn" onclick="goToScreen2()">Yes</button>
+    <button id="no1" class="btn" onclick="growYes()">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="screen2" class="screen">
+    <h1>Am I REALLY forgiven? 😄💖</h1>
+    <button id="yes2" class="btn" onclick="goToScreen3()">Yes</button>
+    <button id="no2" class="btn" onclick="teleport()">No</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="screen3" class="screen">
+    <h1>Thank you, Vela 💗</h1>
+
+    <div class="para">
+        I know I messed up, and I’m honestly so grateful you’re giving me another chance.
+        You mean a lot to me, and your smile is worth more than any argument or misunderstanding. 💞
+    </div>
+
+    <div class="para">
+        I promise I’ll do better, be more understanding, and take care of your feelings the way you deserve.
+        You’re too precious to lose over something small. 💗
+    </div>
+
+    <div class="para">
+        Thank you for forgiving me… it actually means everything.
+        Sending you the warmest hug right now. 🤍✨
+    </div>
+</div>
+
+<script>
+
+// SCREEN SWITCHER
+function switchScreen(show) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(show).classList.add('active');
+}
+
+function goToScreen2() { switchScreen("screen2"); }
+function goToScreen3() { switchScreen("screen3"); }
+
+// YES BUTTON GROWS ON EVERY NO CLICK
+let growScale = 1;
+function growYes() {
+    growScale += 0.3;
+    document.getElementById("yes1").style.transform = `scale(${growScale})`;
+}
+
+// TELEPORT NO BUTTON (BUT ALWAYS VISIBLE)
+function teleport() {
+    let btn = document.getElementById("no2");
+    let maxX = window.innerWidth - 150;
+    let maxY = window.innerHeight - 150;
+
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * maxX + "px";
+    btn.style.top = Math.random() * maxY + "px";
+}
+
+// FLOATING HEARTS + VELA
+function floatThing() {
+    let el = document.createElement("div");
+    el.className = "float";
+    el.textContent = Math.random() > 0.5 ? "❤️" : "Vela";
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.bottom = "-40px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+}
+
+setInterval(floatThing, 450);
+
+</script>
+
+</body>
+</html>
